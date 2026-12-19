@@ -1,0 +1,28 @@
+<app-ayodhya-backdrop />
+<app-custom-cursor />
+<app-music-player />
+<div class="grain" aria-hidden="true"></div>
+
+<main class="min-h-screen bg-transparent">
+  <app-hero-section (introEnded)="onIntroEnded()" />
+
+  @if (introComplete()) {
+    <section id="invite">
+      <app-ganesha-mantra />
+      <app-lotus-divider />
+      <app-countdown-section />
+      <app-lotus-divider />
+      <app-couple-section />
+      <app-lotus-divider />
+      <app-celebrations-section />
+      <app-lotus-divider />
+      <app-couple-gallery />
+      <app-lotus-divider />
+      <!-- <app-rsvp-section /> -->
+      <app-blessing-section />
+      <app-venue-section />
+      <app-lotus-divider />
+      <app-footer-section />
+    </section>
+  }
+</main>

@@ -1,0 +1,405 @@
+@import "./fonts.css";
+@import "tailwindcss";
+
+@theme {
+  --color-dark: #fdf5ee;
+  --color-dark2: #f9ecdd;
+  --color-dark3: #f2ddc9;
+  --color-bg-top: #fff4e0;
+  --color-bg-mid: #fde3bd;
+  --color-bg-deep: #f8cf9a;
+  --color-cloud-rose: #ffafc38c;
+  --color-cloud-blush: #fac3d480;
+  --color-cloud-peach: #ffd0be80;
+  --color-cloud-pink-deep: #f2aac866;
+  --color-cloud-lavender: #e0c6ee5c;
+  --color-cloud-ivory: #fff6f2d9;
+  --color-kashi-saffron: #ff99336b;
+  --color-kashi-marigold: #ffba3c73;
+  --color-kashi-amber: #ffcd8280;
+  --color-kashi-vermilion: #e8623c47;
+  --color-kashi-ivory: #fff4e0d9;
+  --color-kashi-maroon: #7a2e1d;
+  --color-gold: #f0c84a;
+  --color-gold-light: #fce077;
+  --color-gold-dim: #a67d08;
+  --color-gold-accent: #f5cc3a;
+  --color-gold-pale: #fce077;
+  --color-gold-dark: #8b6914;
+  --color-gold-deep: #4a3608;
+  --color-gold-border: #f2b0824d;
+  --color-gold-border-md: #f2b082cc;
+  --color-gold-border-sm: #f2b08273;
+  --color-gold-border-xs: #f2b0824d;
+  --color-gold-border-2xs: #f2b08238;
+  --color-gold-border-pill: #f2b0826b;
+  --color-gold-bracket: #f2b082b3;
+  --color-gold-line: #f2b082d1;
+  --color-gold-line-md: #f2b082cc;
+  --color-gold-faint: #f2b0826b;
+  --color-gold-soft: #f2b082e0;
+  --color-gold-hint: #f2b082d9;
+  --color-gold-high: #f2b082f7;
+  --color-gold-high-80: #f2b082e6;
+  --color-gold-role: #f2b082cc;
+  --color-gold-dot: #f2b082b3;
+  --color-gold-hover: #f2b08294;
+  --color-gold-shimmer: #f2b0824d;
+  --color-gold-shimmer-sm: #f2b08238;
+  --color-cream-faint: #f2b08261;
+  --color-gold-glow-03: #f2b0820f;
+  --color-gold-glow-04: #f2b08214;
+  --color-gold-glow-05: #f2b0821a;
+  --color-gold-glow-06: #f2b0821f;
+  --color-gold-glow-07: #f2b08224;
+  --color-gold-glow-08: #f2b08229;
+  --color-gold-glow-10: #f2b0822e;
+  --color-gold-glow-16: #f2b08240;
+  --color-gold-glow-20: #f2b08252;
+  --color-gold-glow-25: #f2b08261;
+  --color-gold-glow-35: #f2b0827a;
+  --color-gold-glow-38: #f2b08285;
+  --color-gold-glow-40: #f2b0828c;
+  --color-gold-glow-65: #f2b082bf;
+  --color-gold-glow-70: #f2b082cc;
+  --color-gold-bright-55: #fcbe96ad;
+  --color-surface-xs: #fff4f080;
+  --color-surface-2xs: #fff4f0a6;
+  --color-surface-sm: #fff4f0c7;
+  --color-surface-md: #fff4f0e0;
+  --color-surface-lg: #fff4f0f0;
+  --color-surface-content: #fff4f0eb;
+  --color-surface-hover: #f2b0821a;
+  --color-surface: #fff4f0e6;
+  --color-surface-dark: #f2ddc9f2;
+  --color-overlay-lightbox: #040710f0;
+  --color-overlay-base: #03050c;
+  --color-overlay-photo: #080e1c61;
+  --color-black-42: #0000006b;
+  --color-black-78: #000000c7;
+  --color-black-75: #040710bf;
+  --color-white-02: #ffffff05;
+  --color-white-018: #ffffff05;
+  --color-white-015: #ffffff04;
+  --color-white-03: #ffffff08;
+  --color-cream: #2b2013;
+  --color-muted: #5c4a30;
+  --color-subtle: #8a7355;
+  --color-name-text: #faf6ec;
+  --color-cream-82: #2b2013d1;
+  --color-ivory: #f8ede8;
+  --color-ivory-light: #fdf5f2;
+  --color-rose-wash: #f2b08224;
+  --color-rose-accent: #e08a3c;
+  --color-rose-deep: #a8431f;
+  --color-ambient-glow: #ffaa4661;
+  --color-ambient-glow-soft: #ff963c33;
+  --color-scratch-1: #f5cc8f;
+  --color-scratch-2: #eeb0a0;
+  --color-scratch-3: #e8927e;
+  --color-scratch-4: #d97a72;
+  --color-scratch-text: #fdf6ec;
+  --color-scratch-sparkle: #fff5e6d9;
+  --color-scratch-card-bg: #fff4f0e6;
+  --color-gold-media-border: #f2b08280;
+  --color-scratch-glow: #f2b0828c;
+  --color-scratch-glow-soft: #f2b0824d;
+  --color-display-text: #2b2013;
+  --color-gold-ink: #7a4a1c;
+  --color-vn-name: #2b1a14;
+  --color-vn-intro: #7a5a14;
+  --color-vn-text: #3b2a1f;
+  --color-vn-text-soft: #7a5a14;
+  --color-vn-gold: #9b762f;
+  --color-vn-gold-line: #9b762f;
+  --color-vn-leaf: #7d6a2a;
+  --color-vn-rose: #c98279;
+  --color-vn-champagne: #f3e3c3;
+  --color-vn-ivory: #fff6e6;
+
+  --font-display: "Cormorant Garamond", "Cormorant Garamond Fallback", serif;
+  --font-cinzel: "Cinzel", "Cinzel Fallback", serif;
+  --font-body: "Raleway", "Raleway Fallback", sans-serif;
+  --font-devanagari: "Noto Serif Devanagari", "Noto Serif Devanagari Fallback", serif;
+}
+
+:root {
+  --font-display: "Cormorant Garamond", "Cormorant Garamond Fallback", serif;
+  --font-cinzel: "Cinzel", "Cinzel Fallback", serif;
+  --font-body: "Raleway", "Raleway Fallback", sans-serif;
+  --font-devanagari: "Noto Serif Devanagari", "Noto Serif Devanagari Fallback", serif;
+}
+
+/* Smooth scrolling is applied only to explicit anchor/button actions to keep wheel & touch scrolling instant */
+
+::-webkit-scrollbar {
+  width: 6px;
+}
+
+::-webkit-scrollbar-track {
+  background: var(--color-bg-mid);
+}
+
+::-webkit-scrollbar-thumb {
+  background: linear-gradient(to bottom, var(--color-gold-dim), var(--color-gold), var(--color-gold-dim));
+  border-radius: 99px;
+}
+
+@keyframes shimmer {
+  0% {
+    transform: translateX(-160%) skewX(-12deg);
+  }
+  to {
+    transform: translateX(420%) skewX(-12deg);
+  }
+}
+
+@keyframes slowSpin {
+  0% {
+    transform: rotate(0deg);
+  }
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+@keyframes caravan {
+  0% {
+    transform: translateX(-60vw);
+  }
+  to {
+    transform: translateX(110vw);
+  }
+}
+
+@keyframes cursorPulse {
+  0%,
+  to {
+    opacity: 0.6;
+    transform: translate(-50%, -50%) scale(1);
+  }
+  50% {
+    opacity: 1;
+    transform: translate(-50%, -50%) scale(1.4);
+  }
+}
+
+@keyframes petalFall {
+  0% {
+    transform: translateY(0px) rotate(0deg) scale(0.6);
+    opacity: 0;
+  }
+  8% {
+    opacity: 1;
+  }
+  88% {
+    opacity: 0.9;
+  }
+  100% {
+    transform: translateY(105vh) rotate(840deg) scale(1.1);
+    opacity: 0;
+  }
+}
+
+@keyframes fadeInUp {
+  from {
+    opacity: 0;
+    transform: translateY(18px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes scaleFadeIn {
+  from {
+    opacity: 0;
+    transform: scale(0.86);
+  }
+  to {
+    opacity: 1;
+    transform: scale(1);
+  }
+}
+
+@keyframes musicRing {
+  0% {
+    opacity: 0.5;
+    transform: scale(1);
+  }
+  100% {
+    opacity: 0;
+    transform: scale(1.7);
+  }
+}
+
+@keyframes eqBar {
+  0%,
+  100% {
+    transform: scaleY(0.55);
+  }
+  50% {
+    transform: scaleY(1);
+  }
+}
+
+@keyframes floatBob {
+  0%,
+  100% {
+    transform: translateY(0);
+  }
+  50% {
+    transform: translateY(8px);
+  }
+}
+
+@keyframes scrollDot {
+  0%,
+  100% {
+    transform: translate(-50%, 0);
+    opacity: 1;
+  }
+  50% {
+    transform: translate(-50%, 22px);
+    opacity: 0.2;
+  }
+}
+
+@keyframes chevronPulse {
+  0%,
+  100% {
+    opacity: 0.2;
+    transform: translateY(-3px);
+  }
+  50% {
+    opacity: 1;
+    transform: translateY(5px);
+  }
+}
+
+.wedding-petal {
+  position: fixed;
+  top: -30px;
+  pointer-events: none;
+  animation: petalFall linear forwards;
+  z-index: 9999;
+  user-select: none;
+  line-height: 1;
+}
+
+.grain {
+  pointer-events: none;
+  z-index: 9998;
+  opacity: 0.025;
+  background-image: radial-gradient(rgba(122, 46, 29, 0.35) 0.5px, transparent 0.5px);
+  background-size: 6px 6px;
+  position: fixed;
+  inset: 0;
+  transform: translateZ(0);
+}
+
+.text-gold-heading {
+  -webkit-text-fill-color: transparent;
+  color: transparent;
+  background-image: linear-gradient(135deg, #6b1a1d 0%, #8f351b 40%, #a85a14 75%, #7a2e1d 100%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  padding-bottom: 0.12em;
+  display: inline-block;
+}
+
+.text-rose-gold-heading {
+  -webkit-text-fill-color: transparent;
+  color: transparent;
+  background-image: linear-gradient(135deg, #5e1420 0%, #8d1f2d 35%, #a8431f 70%, #7a2e1d 100%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  padding-bottom: 0.12em;
+  display: inline-block;
+}
+
+.text-gold-heading-strong {
+  -webkit-text-fill-color: transparent;
+  color: transparent;
+  filter: drop-shadow(0 1px #fff1d273);
+  background-image: linear-gradient(135deg, #5a0f14 0%, #7b1e16 38%, #9a4a12 70%, #6b1a1d 100%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  padding-bottom: 0.12em;
+  display: inline-block;
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .cursor-dot {
+    background: var(--color-gold-dim);
+    pointer-events: none;
+    z-index: 99999;
+    will-change: transform;
+    border-radius: 999px;
+    width: 6px;
+    height: 6px;
+    transition: opacity 0.2s;
+    position: fixed;
+    top: 0;
+    left: 0;
+    margin-left: -3px;
+    margin-top: -3px;
+  }
+
+  .cursor-ring {
+    border: 1px solid var(--color-gold-border-md);
+    pointer-events: none;
+    z-index: 99998;
+    will-change: transform;
+    border-radius: 999px;
+    width: 32px;
+    height: 32px;
+    margin-left: -16px;
+    margin-top: -16px;
+    transition: width 0.25s cubic-bezier(0.16, 1, 0.3, 1), height 0.25s cubic-bezier(0.16, 1, 0.3, 1), margin 0.25s cubic-bezier(0.16, 1, 0.3, 1), border-color 0.25s, opacity 0.2s;
+    position: fixed;
+    top: 0;
+    left: 0;
+  }
+
+  .cursor-ring.hovering {
+    border-color: var(--color-gold-glow-40);
+    width: 52px;
+    height: 52px;
+    margin-left: -26px;
+    margin-top: -26px;
+  }
+
+  .cursor-ring.hidden,
+  .cursor-dot.hidden {
+    opacity: 0;
+  }
+}
+
+.perf-card {
+  contain: layout style paint;
+}
+
+.reveal-hidden {
+  opacity: 0;
+  transform: translate3d(0, 32px, 0) scale(0.985);
+  will-change: transform, opacity;
+  transition: opacity 0.72s cubic-bezier(0.22, 1, 0.36, 1), transform 0.72s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.reveal-visible {
+  opacity: 1;
+  transform: translate3d(0, 0, 0) scale(1);
+  will-change: auto;
+  transition: opacity 0.72s cubic-bezier(0.22, 1, 0.36, 1), transform 0.72s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .reveal-hidden,
+  .reveal-visible {
+    opacity: 1;
+    transform: none;
+    transition: none;
+  }
+}
