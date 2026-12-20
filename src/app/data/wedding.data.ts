@@ -6,12 +6,12 @@ export interface PersonDetails {
   grandMotherName?: string;
   fatherName: string;
   motherName: string;
-  niwas?: string;
+  niwas?: string | null;
 }
 
 export interface EventInvite {
   label: string;
-  subheading?: string;
+  subheading?: string | null;
   names: string[];
   familyLine?: string;
 }
@@ -41,7 +41,7 @@ export interface WeddingEvent {
   day: string;
   time: string;
   timeNote?: string;
-  timeLabel?: string;
+  timeLabel?: string | null;
   venue?: string;
   hindiVenue?: string;
   venueLabel?: string;
@@ -54,9 +54,9 @@ export interface WeddingEvent {
 
 export interface CelebrationGroup {
   id: string;
-  hindiHeading: string;
-  englishHeading: string;
-  subHeading?: string;
+  hindiHeading: string | null;
+  englishHeading: string | null;
+  subHeading?: string | null;
   events: WeddingEvent[];
 }
 
@@ -83,8 +83,8 @@ export const WEDDING_CONFIG = {
   sanskritGreeting: 'श्री गणेशाय नमः',
   englishBlessing: 'With The Blessings Of Lord Ganesha',
   heroSubtitle: 'शुभ विवाह ✦ मंगलम्',
-  locationLabel: 'Barwaha · Madhya Pradesh · India',
-  revealHeadline: 'You Are Invited To Celebrate Love',
+  locationLabel: null,//'Barwaha · Madhya Pradesh · India'
+  revealHeadline: 'You Are Invited To Celebrate The Wedding',
   weddingDateIso: '2027-01-15T13:30:00',
   scratchDateDay: 'Friday',
   scratchDateText: '15th January 2027',
@@ -109,13 +109,13 @@ export const WEDDING_CONFIG = {
     'वक्रतुण्ड महाकाय सूर्यकोटि समप्रभ।',
     'निर्विघ्नं कुरु मे देव सर्वकार्येषु सर्वदा॥',
   ],
-  mantraAttribution: '— श्री गणेशाय नमः',
+  mantraAttribution: '— श्री गणेशाय नमः —',
   celebrationsIntroLine:
-    'विशेष अवसरों पर आपका स्नेहिल आगमन हमारे लिए हर्ष का विषय हैं।',
+    'हर्ष एवं प्रज्ञा - मंगल परिणय समारोह सात फेरों, अनगिनत मुस्कानों और दो परिवारों के संगम का साक्षी बनने के लिए आपका सादर आमंत्रण।',
   celebrationsClosingLine:
     'आप सभी की उपस्थिति एवं आशीर्वाद सादर प्रार्थनीय हैं।',
   whatsappNumber: '917999690580',
-  hashtag: '#harshWedsPragya',
+  hashtag: '#PraHarsh',
   footerBlessing: 'शुभं भवतु',
   credits: {
     brand: 'LifeInPixelToons',
@@ -133,7 +133,7 @@ export const GROOM_DETAILS: PersonDetails = {
   grandFatherName: null,
   fatherName: 'Sanjay Gupta',
   motherName: 'Renu Gupta',
-  niwas: 'Barwaha',
+  niwas: null,
 };
 
 export const BRIDE_DETAILS: PersonDetails = {
@@ -141,14 +141,14 @@ export const BRIDE_DETAILS: PersonDetails = {
   name: 'Pragya Bansal',
   fatherName: 'Pawan Bansal',
   motherName: 'Anita Bansal',
-  niwas: 'Mhow',
+  niwas: null,
 };
 
 export const CELEBRATION_GROUPS: CelebrationGroup[] = [
   {
     id: 'barwaha',
-    hindiHeading: '॥ बड़वाह कार्यक्रम ॥',
-    englishHeading: 'Barwaha Celebrations',
+    hindiHeading: null, //'॥ बड़वाह कार्यक्रम ॥',
+    englishHeading: null, //'Barwaha Celebrations', 
     events: [
       {
         id: 'ganesh',
@@ -159,18 +159,18 @@ export const CELEBRATION_GROUPS: CelebrationGroup[] = [
         time: '10:00 AM',
         venue: 'Nij Niwas, Maheshwar Road, Barwaha',
         hindiVenue: 'निज निवास, महेश्वर रोड, बड़वाह',
-        description: 'Invoking the auspicious blessings of Lord Ganesha to begin the festivities.',
+        description: 'गणपति बप्पा का आशीर्वाद, हर्ष और प्रज्ञा की नई शुरुआत हो मंगलमय और यादगार।',
       },
       {
         id: 'sakdi',
-        title: 'Sakdi',
-        hindiTitle: 'साकड़ी',
+        title: 'Sakdi Rakhi',
+        hindiTitle: 'साकड़ी राखी',
         date: 'January 12, 2027',
         day: 'Tuesday',
         time: '10:00 AM',
-        venue: 'Bafna Dharmashala, Station Road, Barwaha',
-        hindiVenue: 'बाफना धर्मशाला, स्टेशन रोड, बड़वाह',
-        description: 'Warm traditional hospitality and joyous family gatherings.',
+        venue: 'Shri Kanwar Colony, Near Punjab National Bank, Barwaha.',
+        hindiVenue: 'श्री कंवर कॉलोनी,पंजाब नेशनल बैंक के पास, बड़वाह',
+        description: 'हल्दी की छटा, शुभकामनाओं की सौगात, हर्ष और प्रज्ञा के लिए अपनों का आशीर्वाद।',
       },
       {
         id: 'mehndi',
@@ -179,9 +179,9 @@ export const CELEBRATION_GROUPS: CelebrationGroup[] = [
         date: 'January 12, 2027',
         day: 'Tuesday',
         time: '11:30 AM',
-        venue: 'Bafna Dharmashala, Station Road, Barwaha',
-        hindiVenue: 'बाफना धर्मशाला, स्टेशन रोड, बड़वाह',
-        description: 'Intricate henna patterns, folk songs, and festive cheer.',
+        venue: 'Shri Kanwar Colony, Near Punjab National Bank, Barwaha.',
+        hindiVenue: 'श्री कंवर कॉलोनी,पंजाब नेशनल बैंक के पास, बड़वाह',
+        description: 'मेहंदी के रंग, प्यार के संग, हर्ष और प्रज्ञा के नाम सजे खुशियों के रंग।',
       },
       {
         id: 'chaak',
@@ -192,15 +192,15 @@ export const CELEBRATION_GROUPS: CelebrationGroup[] = [
         time: '3:00 PM',
         venue: 'Nij Niwas, Maheshwar Road, Barwaha',
         hindiVenue: 'निज निवास, महेश्वर रोड, बड़वाह',
-        description: 'Sacred ceremonial rhythms and blessings from elders.',
+        description: 'परंपराओं की थाप, खुशियों की सौगात, हर्ष और प्रज्ञा के जीवन की नई शुरुआत।',
       },
     ],
   },
   {
     id: 'ujjain',
-    hindiHeading: '॥ उज्जैन कार्यक्रम ॥',
-    englishHeading: 'Ujjain Celebrations',
-    subHeading: 'Mansa Club & Resort · मनसा क्लब एंड रिसॉर्ट',
+    hindiHeading: null,// '॥ उज्जैन कार्यक्रम ॥',
+    englishHeading: null,// 'Ujjain Celebrations',
+    subHeading: null, //'Mansa Club & Resort · मनसा क्लब एंड रिसॉर्ट',
     events: [
       {
         id: 'haldi',
@@ -209,12 +209,12 @@ export const CELEBRATION_GROUPS: CelebrationGroup[] = [
         date: 'January 14, 2027',
         day: 'Thursday',
         time: '10:00 AM',
-        timeLabel: 'As The Golden Hour Glows',
+        timeLabel: null,//'As The Golden Hour Glows',
         venue: 'Mansa Club & Resort, Ujjain',
         hindiVenue: 'मनसा क्लब एंड रिसॉर्ट, उज्जैन',
         description: 'Golden hues, laughter, carnival vibes, and blessings before the big day.',
         dressCode: {
-          label: 'Yellow & Mustard',
+          label: 'Yellow or Pink',
           swatchFill: '#EAB308',
           swatchStroke: '#7D5B16',
         },
@@ -230,11 +230,6 @@ export const CELEBRATION_GROUPS: CelebrationGroup[] = [
         venue: 'Mansa Club & Resort, Ujjain',
         hindiVenue: 'मनसा क्लब एंड रिसॉर्ट, उज्जैन',
         description: 'An evening of music, dance, and joyful memories.',
-        dressCode: {
-          label: 'Royal Maroon & Gold',
-          swatchFill: '#6E1B1E',
-          swatchStroke: '#C59B38',
-        },
         photo: '/images/venues/sangeet.png',
       },
       {
@@ -247,11 +242,6 @@ export const CELEBRATION_GROUPS: CelebrationGroup[] = [
         venue: 'Mansa Club & Resort, Ujjain',
         hindiVenue: 'मनसा क्लब एंड रिसॉर्ट, उज्जैन',
         description: 'The groom arrives in royal procession with dhol, dance, and celebration.',
-        dressCode: {
-          label: 'Pastel Ivory & Safa',
-          swatchFill: '#F5E6C8',
-          swatchStroke: '#7D5B16',
-        },
         photo: '/images/venues/baarat.png',
       },
       {
@@ -264,11 +254,6 @@ export const CELEBRATION_GROUPS: CelebrationGroup[] = [
         venue: 'Mansa Club & Resort, Ujjain',
         hindiVenue: 'मनसा क्लब एंड रिसॉर्ट, उज्जैन',
         description: 'Two hearts, two families, one sacred beginning.',
-        dressCode: {
-          label: 'Crimson, Silk & Gold',
-          swatchFill: '#991B1B',
-          swatchStroke: '#C59B38',
-        },
         photo: '/images/venues/phera.png',
       },
       {
@@ -282,11 +267,6 @@ export const CELEBRATION_GROUPS: CelebrationGroup[] = [
         venue: 'Mansa Club & Resort, Ujjain',
         hindiVenue: 'मनसा क्लब एंड रिसॉर्ट, उज्जैन',
         description: 'Blessings for the newlyweds followed by a grand wedding feast.',
-        dressCode: {
-          label: 'Festive Ethnic & Pastels',
-          swatchFill: '#D97706',
-          swatchStroke: '#7D5B16',
-        },
         photo: '/images/venues/mayra.png',
       },
     ],
@@ -345,5 +325,5 @@ export const VENUE_INFO: VenueInfo = {
   title: 'Mansa Club & Resort',
   mapImage: '/images/venues/mansa-club-map.png',
   mapImageAlt: 'Illustrated wedding map showing the journey to Mansa Club & Resort',
-  directionsUrl: 'https://maps.app.goo.gl/GLPoEbNbdaPESx589',
+  directionsUrl: 'https://www.google.com/maps/place/Mansa+Club+And+Resort/@23.1015356,75.8135611,18z/data=!4m20!1m10!3m9!1s0x39630ddf26a91ed9:0x51e16ed09ff15c36!2sMansa+Club+And+Resort!5m2!4m1!1i2!8m2!3d23.101357!4d75.8135514!16s%2Fg%2F11p_1gmsxm!3m8!1s0x39630ddf26a91ed9:0x51e16ed09ff15c36!5m2!4m1!1i2!8m2!3d23.101357!4d75.8135514!16s%2Fg%2F11p_1gmsxm?entry=ttu&g_ep=EgoyMDI2MTIxNi4wIKXMDSoASAFQAw%3D%3D',
 };

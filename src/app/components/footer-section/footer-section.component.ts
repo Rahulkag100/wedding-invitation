@@ -7,7 +7,7 @@ import { RevealOnScrollDirective } from '../../directives/reveal-on-scroll.direc
   standalone: true,
   imports: [RevealOnScrollDirective],
   template: `
-    <footer class="relative overflow-hidden px-6 py-14 sm:py-16">
+    <footer class="relative overflow-hidden px-6 py-6 sm:py-8">
       <div
         class="pointer-events-none absolute inset-x-0 top-0 h-px"
         style="background: linear-gradient(to right, transparent, var(--color-gold-glow-35), transparent)"
@@ -27,58 +27,8 @@ import { RevealOnScrollDirective } from '../../directives/reveal-on-scroll.direc
         appRevealOnScroll
         class="relative z-10 flex flex-col items-center text-center"
       >
-        <h2
-          class="font-display text-balance"
-          style="
-            color: var(--color-cream);
-            font-size: clamp(2.4rem, 9vw, 5rem);
-            line-height: 1;
-            letter-spacing: -0.02em;
-            font-weight: 500;
-          "
-        >
-          {{ config.groomFirst
-          }}<span class="mx-3 font-display italic" style="font-size: 0.55em; color: var(--color-rose-deep)">
-            &amp; </span
-          >{{ config.brideFirst }}
-        </h2>
-
-        <div class="mt-7 flex flex-col items-center gap-2">
-          <p
-            class="font-display"
-            style="font-size: clamp(1.5rem, 5.5vw, 2.2rem); font-weight: 600; color: var(--color-rose-deep)"
-          >
-            {{ config.hashtag }}
-          </p>
-        </div>
-
-        <div class="my-6 flex items-center gap-4">
-          <span
-            class="block shrink-0"
-            style="height: 1.5px; width: 56px; background: linear-gradient(to right, transparent, var(--color-gold-dim))"
-          ></span>
-          <span style="display: block; width: 14px; height: 2px; background: var(--color-gold-dim)"></span>
-          <span
-            class="block shrink-0"
-            style="height: 1.5px; width: 56px; background: linear-gradient(to left, transparent, var(--color-gold-dim))"
-          ></span>
-        </div>
-
-        <p
-          lang="sa"
-          style="
-            font-family: var(--font-devanagari, var(--font-display, serif));
-            color: var(--color-gold-dark);
-            font-size: clamp(1.3rem, 4vw, 1.7rem);
-            font-weight: 600;
-            font-style: normal;
-          "
-        >
-          {{ config.footerBlessing }}
-        </p>
-
         <div
-          class="mt-10 flex w-full max-w-sm flex-col items-center gap-2"
+          class="flex w-full max-w-sm flex-col items-center gap-2"
           style="border-top: 1px solid var(--color-gold-border-md); padding-top: 18px"
         >
           <span class="font-body uppercase" style="font-size: 0.75rem; letter-spacing: 0.2em; color: var(--color-muted)">

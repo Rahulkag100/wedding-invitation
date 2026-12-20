@@ -21,7 +21,7 @@ const PETAL_EMOJIS = ['🌸', '🌺', '🪷', '🌹', '💮', '🌼', '🌷', '�
   imports: [RevealOnScrollDirective],
   template: `
     <section
-      class="relative flex flex-col items-center justify-center overflow-hidden px-4 py-16 sm:px-6 sm:py-28"
+      class="relative flex flex-col items-center justify-center overflow-hidden px-4 py-6 sm:px-6 sm:py-8"
     >
       <div
         class="pointer-events-none absolute inset-0"
@@ -187,10 +187,15 @@ const PETAL_EMOJIS = ['🌸', '🌺', '🪷', '🌹', '💮', '🌼', '🌷', '�
           </p>
         }
 
-        <!-- Scratch to Reveal Card -->
-        <div appRevealOnScroll [revealDelay]="200" class="flex w-full flex-col items-center gap-5">
+        <!-- Save the Date Card -->
+        <div
+          #saveDateCard
+          appRevealOnScroll
+          [revealDelay]="200"
+          class="flex w-full flex-col items-center gap-5"
+        >
           <div
-            class="relative w-full select-none overflow-hidden rounded-sm"
+            class="relative w-full overflow-hidden rounded-sm"
             style="
               border: 1px solid #d5a64a;
               aspect-ratio: 16 / 7;
@@ -199,56 +204,36 @@ const PETAL_EMOJIS = ['🌸', '🌺', '🪷', '🌹', '💮', '🌼', '🌷', '�
                 0 0 0 1px rgba(155, 118, 47, 0.18) inset;
             "
           >
-            <div class="absolute inset-0 flex flex-col items-center justify-center gap-1.5">
-              @if (revealed()) {
-                <div
-                  class="flex flex-col items-center gap-2"
-                  style="animation: scaleFadeIn 0.9s cubic-bezier(0.22, 1, 0.36, 1) both"
-                >
-                  <p
-                    class="font-cinzel font-bold uppercase tracking-[0.45em]"
-                    style="
-                      font-size: clamp(0.6rem, 1.6vw, 0.75rem);
-                      padding-left: 0.45em;
-                      color: #98600e;
-                    "
-                  >
-                    {{ config.scratchDateDay }}
-                  </p>
-                  <h2
-                    class="font-display text-gold-heading-strong"
-                    style="
-                      font-size: clamp(2.1rem, 7.5vw, 3.6rem);
-                      font-weight: 700;
-                      line-height: 1;
-                      letter-spacing: -0.02em;
-                    "
-                  >
-                    {{ config.scratchDateText }}
-                  </h2>
-                </div>
-              }
+            <div class="absolute inset-0 flex flex-col items-center justify-center gap-2">
+              <p
+                class="font-cinzel font-bold uppercase tracking-[0.45em]"
+                style="
+                  font-size: clamp(0.6rem, 1.6vw, 0.75rem);
+                  padding-left: 0.45em;
+                  color: #98600e;
+                "
+              >
+                {{ config.scratchDateDay }}
+              </p>
+              <h2
+                class="font-display text-gold-heading-strong"
+                style="
+                  font-size: clamp(2.1rem, 7.5vw, 3.6rem);
+                  font-weight: 700;
+                  line-height: 1;
+                  letter-spacing: -0.02em;
+                "
+              >
+                {{ config.scratchDateText }}
+              </h2>
             </div>
-
-            <canvas
-              #scratchCanvas
-              class="absolute inset-0 h-full w-full touch-none"
-              [style.cursor]="revealed() ? 'default' : 'crosshair'"
-              (mousedown)="onPointerDown()"
-              (mouseup)="onPointerUp()"
-              (mouseleave)="onPointerUp()"
-              (mousemove)="onPointerMove($event)"
-              (touchstart)="onTouchStart($event)"
-              (touchend)="onPointerUp()"
-              (touchmove)="onPointerMove($event)"
-            ></canvas>
           </div>
 
           <p
             class="font-semibold uppercase tracking-[0.2em]"
             style="color: #7a1e16; font-size: clamp(0.8rem, 3vw, 0.95rem)"
           >
-            {{ scratchHint() }}
+            ✦ Save the Date ✦
           </p>
         </div>
 
@@ -304,17 +289,14 @@ const PETAL_EMOJIS = ['🌸', '🌺', '🪷', '🌹', '💮', '🌼', '🌷', '�
 export class CountdownSectionComponent implements OnInit, AfterViewInit, OnDestroy {
   readonly config = WEDDING_CONFIG;
 
-  @ViewChild('scratchCanvas', { static: true })
-  scratchCanvas!: ElementRef<HTMLCanvasElement>;
+  @ViewChild('saveDateCard', { static: true })
+  saveDateCard!: ElementRef<HTMLElement>;
 
   readonly days = signal(0);
   readonly hours = signal(0);
   readonly minutes = signal(0);
   readonly seconds = signal(0);
   readonly status = signal<WeddingStatus>('upcoming');
-
-  readonly scratchPct = signal(0);
-  readonly revealed = signal(false);
 
   readonly countdownUnits = computed(() => [
     { label: 'Days', value: String(this.days()).padStart(2, '0') },
@@ -323,17 +305,10 @@ export class CountdownSectionComponent implements OnInit, AfterViewInit, OnDestr
     { label: 'Seconds', value: String(this.seconds()).padStart(2, '0') },
   ]);
 
-  readonly scratchHint = computed(() => {
-    if (this.revealed()) return '✦ Save the Date ✦';
-    const pct = this.scratchPct();
-    if (pct < 10) return '✦  Scratch  ✦';
-    if (pct < 30) return 'Keep Going...';
-    return 'Almost There...';
-  });
-
   private timerId: ReturnType<typeof setInterval> | null = null;
-  private isDrawing = false;
-  private lastSampleTime = 0;
+  private petalTimeouts: ReturnType<typeof setTimeout>[] = [];
+  private observer: IntersectionObserver | null = null;
+  private petalsLaunched = false;
 
   ngOnInit(): void {
     this.updateCountdown();
@@ -341,68 +316,36 @@ export class CountdownSectionComponent implements OnInit, AfterViewInit, OnDestr
   }
 
   ngAfterViewInit(): void {
-    this.paintScratchSurface();
+    if (typeof IntersectionObserver === 'undefined') {
+      return;
+    }
+
+    this.observer = new IntersectionObserver(
+      (entries) => {
+        const [entry] = entries;
+        if (entry?.isIntersecting && !this.petalsLaunched) {
+          this.petalsLaunched = true;
+          this.observer?.disconnect();
+          this.observer = null;
+          this.launchPetals();
+        }
+      },
+      { threshold: 0.35 }
+    );
+
+    this.observer.observe(this.saveDateCard.nativeElement);
   }
 
   ngOnDestroy(): void {
     if (this.timerId !== null) {
       clearInterval(this.timerId);
     }
-  }
-
-  onPointerDown(): void {
-    this.isDrawing = true;
-  }
-
-  onPointerUp(): void {
-    this.isDrawing = false;
-  }
-
-  onTouchStart(event: TouchEvent): void {
-    this.isDrawing = true;
-    this.onPointerMove(event);
-  }
-
-  onPointerMove(event: MouseEvent | TouchEvent): void {
-    if (!this.isDrawing || this.revealed()) return;
-    if ('touches' in event) {
-      event.preventDefault();
+    this.observer?.disconnect();
+    this.observer = null;
+    for (const id of this.petalTimeouts) {
+      clearTimeout(id);
     }
-
-    const canvas = this.scratchCanvas.nativeElement;
-    const ctx = canvas.getContext('2d', { willReadFrequently: true });
-    if (!ctx) return;
-
-    const rect = canvas.getBoundingClientRect();
-    const point = 'touches' in event ? event.touches[0] : event;
-    if (!point || rect.width === 0 || rect.height === 0) return;
-
-    const x = (point.clientX - rect.left) * (canvas.width / rect.width);
-    const y = (point.clientY - rect.top) * (canvas.height / rect.height);
-
-    ctx.globalCompositeOperation = 'destination-out';
-    ctx.beginPath();
-    ctx.arc(x, y, 50, 0, Math.PI * 2);
-    ctx.fill();
-    ctx.globalCompositeOperation = 'source-over';
-
-    const now = performance.now();
-    if (now - this.lastSampleTime < 80) return;
-    this.lastSampleTime = now;
-
-    const pixels = ctx.getImageData(0, 0, canvas.width, canvas.height).data;
-    let cleared = 0;
-    for (let i = 3; i < pixels.length; i += 4) {
-      if (pixels[i] === 0) cleared++;
-    }
-    const pct = Math.round((cleared / (canvas.width * canvas.height)) * 100);
-    this.scratchPct.set(pct);
-
-    if (pct > 35 && !this.revealed()) {
-      this.revealed.set(true);
-      ctx.clearRect(0, 0, canvas.width, canvas.height);
-      this.launchPetals();
-    }
+    this.petalTimeouts = [];
   }
 
   private updateCountdown(): void {
@@ -434,113 +377,6 @@ export class CountdownSectionComponent implements OnInit, AfterViewInit, OnDestr
     }
   }
 
-  private paintScratchSurface(): void {
-    const canvas = this.scratchCanvas.nativeElement;
-    const ctx = canvas.getContext('2d', { willReadFrequently: true });
-    if (!ctx) return;
-
-    const w = (canvas.width = canvas.offsetWidth || 640);
-    const h = (canvas.height = canvas.offsetHeight || 280);
-
-    const grad = ctx.createLinearGradient(0, 0, w, h);
-    grad.addColorStop(0, '#8a1c2b');
-    grad.addColorStop(0.35, '#6b1424');
-    grad.addColorStop(0.65, '#7f1a2a');
-    grad.addColorStop(1, '#5a0f1c');
-    ctx.fillStyle = grad;
-    ctx.fillRect(0, 0, w, h);
-
-    ctx.save();
-    ctx.strokeStyle = 'rgba(240, 200, 110, 0.07)';
-    ctx.lineWidth = 1;
-    for (let x = -h; x < w; x += 12) {
-      ctx.beginPath();
-      ctx.moveTo(x, 0);
-      ctx.lineTo(x + h, h);
-      ctx.stroke();
-    }
-    ctx.restore();
-
-    const goldBright = 'rgba(240, 200, 110, 0.9)';
-    const goldSoft = 'rgba(240, 200, 110, 0.5)';
-    const textGold = '#fbe7a6';
-
-    for (let i = 0; i < 150; i++) {
-      ctx.beginPath();
-      ctx.arc(Math.random() * w, Math.random() * h, Math.random() * 1.3 + 0.3, 0, Math.PI * 2);
-      ctx.fillStyle = goldBright;
-      ctx.globalAlpha = Math.random() * 0.55 + 0.15;
-      ctx.fill();
-      ctx.globalAlpha = 1;
-    }
-
-    for (let i = 0; i < 12; i++) {
-      this.drawDiamondStar(ctx, Math.random() * w, Math.random() * h, Math.random() * 4 + 3, goldSoft);
-    }
-
-    ctx.save();
-    ctx.strokeStyle = goldBright;
-    ctx.lineWidth = 1.5;
-    ctx.strokeRect(9, 9, w - 18, h - 18);
-    ctx.strokeStyle = goldSoft;
-    ctx.lineWidth = 1;
-    ctx.strokeRect(15, 15, w - 30, h - 30);
-    ctx.restore();
-
-    this.drawDiamondStar(ctx, 9, 9, 6, goldBright);
-    this.drawDiamondStar(ctx, w - 9, 9, 6, goldBright);
-    this.drawDiamondStar(ctx, 9, h - 9, 6, goldBright);
-    this.drawDiamondStar(ctx, w - 9, h - 9, 6, goldBright);
-
-    const fontSize = Math.max(18, 0.07 * w);
-    const drawLabel = () => {
-      ctx.save();
-      ctx.font = `800 ${fontSize}px 'Cinzel', serif`;
-      ctx.textAlign = 'center';
-      ctx.textBaseline = 'middle';
-      ctx.lineJoin = 'round';
-      ctx.shadowColor = 'rgba(30, 4, 10, 0.65)';
-      ctx.shadowBlur = 8;
-      ctx.shadowOffsetY = 2;
-      ctx.lineWidth = Math.max(1.2, 0.04 * fontSize);
-      ctx.strokeStyle = textGold;
-      ctx.strokeText('✦  Scratch to Reveal  ✦', w / 2, h / 2);
-      ctx.fillStyle = textGold;
-      ctx.fillText('✦  Scratch to Reveal  ✦', w / 2, h / 2);
-      ctx.restore();
-    };
-
-    if (document.fonts?.load) {
-      document.fonts.load(`800 ${fontSize}px 'Cinzel'`).then(drawLabel).catch(drawLabel);
-    } else {
-      drawLabel();
-    }
-  }
-
-  private drawDiamondStar(
-    ctx: CanvasRenderingContext2D,
-    cx: number,
-    cy: number,
-    r: number,
-    color: string
-  ): void {
-    ctx.save();
-    ctx.translate(cx, cy);
-    ctx.beginPath();
-    ctx.moveTo(0, -r);
-    ctx.lineTo(0.25 * r, -0.25 * r);
-    ctx.lineTo(r, 0);
-    ctx.lineTo(0.25 * r, 0.25 * r);
-    ctx.lineTo(0, r);
-    ctx.lineTo(-0.25 * r, 0.25 * r);
-    ctx.lineTo(-r, 0);
-    ctx.lineTo(-0.25 * r, -0.25 * r);
-    ctx.closePath();
-    ctx.fillStyle = color;
-    ctx.fill();
-    ctx.restore();
-  }
-
   private launchPetals(): void {
     const spawnBatch = (count: number) => {
       for (let i = 0; i < count; i++) {
@@ -557,7 +393,7 @@ export class CountdownSectionComponent implements OnInit, AfterViewInit, OnDestr
     };
 
     spawnBatch(24);
-    setTimeout(() => spawnBatch(20), 700);
-    setTimeout(() => spawnBatch(14), 1600);
+    this.petalTimeouts.push(setTimeout(() => spawnBatch(20), 700));
+    this.petalTimeouts.push(setTimeout(() => spawnBatch(14), 1600));
   }
 }

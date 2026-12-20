@@ -3,6 +3,7 @@ import {
   ElementRef,
   EventEmitter,
   OnDestroy,
+  OnInit,
   Output,
   ViewChild,
   inject,
@@ -420,7 +421,7 @@ type IntroPhase = 'idle' | 'playing' | 'ended';
     </section>
   `,
 })
-export class HeroSectionComponent implements OnDestroy {
+export class HeroSectionComponent implements OnInit, OnDestroy {
   private readonly audio = inject(AudioService);
   readonly config = WEDDING_CONFIG;
   readonly phase = signal<IntroPhase>('idle');
@@ -436,12 +437,20 @@ export class HeroSectionComponent implements OnDestroy {
     'bottom-4 right-4 sm:bottom-7 sm:right-7 -rotate-45',
   ];
 
+  private autoOpenTimer: ReturnType<typeof setTimeout> | null = null;
   private autoScrollTimer: ReturnType<typeof setTimeout> | null = null;
   private cleanupScrollListeners: (() => void) | null = null;
 
-  startIntro(): void {
+  ngOnInit(): void {
+    this.scheduleAutoOpen();
+  }
+
+  startIntro(fromAuto = false): void {
     if (this.phase() !== 'idle') return;
-    this.audio.play();
+    this.clearAutoOpenTimer();
+    if (!fromAuto) {
+      this.audio.play();
+    }
     const video = this.videoRef.nativeElement;
     video.muted = true;
     video.currentTime = 0;
@@ -452,6 +461,7 @@ export class HeroSectionComponent implements OnDestroy {
   }
 
   reset(): void {
+    this.clearAutoOpenTimer();
     this.cleanupScrollListeners?.();
     this.cleanupScrollListeners = null;
     const video = this.videoRef?.nativeElement;
@@ -462,6 +472,7 @@ export class HeroSectionComponent implements OnDestroy {
     this.hasScrolled.set(false);
     this.phase.set('idle');
     this.audio.pause();
+    this.scheduleAutoOpen();
   }
 
   skipIntro(event: Event): void {
@@ -473,9 +484,25 @@ export class HeroSectionComponent implements OnDestroy {
 
   finishIntro(): void {
     if (this.phase() === 'ended') return;
+    this.clearAutoOpenTimer();
     this.phase.set('ended');
     this.introEnded.emit();
     this.setupAutoScroll();
+  }
+
+  private scheduleAutoOpen(): void {
+    if (typeof window === 'undefined') return;
+    this.clearAutoOpenTimer();
+    this.autoOpenTimer = setTimeout(() => {
+      this.startIntro(true);
+    }, 4000);
+  }
+
+  private clearAutoOpenTimer(): void {
+    if (this.autoOpenTimer !== null) {
+      clearTimeout(this.autoOpenTimer);
+      this.autoOpenTimer = null;
+    }
   }
 
   scrollToInvite(event: Event): void {
@@ -532,6 +559,7 @@ export class HeroSectionComponent implements OnDestroy {
   }
 
   ngOnDestroy(): void {
+    this.clearAutoOpenTimer();
     this.cleanupScrollListeners?.();
   }
 }

@@ -87,5 +87,5 @@ import { RevealOnScrollDirective } from '../../directives/reveal-on-scroll.direc
   `,
 })
 export class LotusDividerComponent {
-  @Input() marginClass = 'my-10';
+  @Input() marginClass = 'my-2';
 }

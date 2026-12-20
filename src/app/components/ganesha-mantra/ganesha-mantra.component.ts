@@ -16,7 +16,7 @@ import { RevealOnScrollDirective } from '../../directives/reveal-on-scroll.direc
           var(--color-rose-wash) 45%,
           transparent 70%
         );
-        padding: clamp(2.5rem, 6vw, 4.5rem) clamp(1.25rem, 6vw, 3rem);
+        padding: clamp(1.25rem, 3vw, 2rem) clamp(1.25rem, 6vw, 3rem);
       "
     >
       <div

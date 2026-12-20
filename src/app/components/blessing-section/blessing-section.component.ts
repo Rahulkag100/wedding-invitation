@@ -6,7 +6,7 @@ import { RevealOnScrollDirective } from '../../directives/reveal-on-scroll.direc
   standalone: true,
   imports: [RevealOnScrollDirective],
   template: `
-    <section class="relative overflow-hidden px-4 py-16 sm:px-6 sm:py-20 md:py-24">
+    <section class="relative overflow-hidden px-4 py-5 sm:px-6 sm:py-6">
       <div
         appRevealOnScroll
         class="perf-card relative mx-auto w-[92%] max-w-130 rounded-3xl border border-[#c9a24b]/35 bg-[#fff6e6]/95 px-6 py-14 text-center shadow-[0_8px_30px_rgba(110,18,48,0.08)] sm:px-8 sm:py-16 md:px-10 md:py-20"

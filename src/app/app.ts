@@ -12,6 +12,7 @@ import { CoupleGalleryComponent } from './components/couple-gallery/couple-galle
 import { RsvpSectionComponent } from './components/rsvp-section/rsvp-section.component';
 import { BlessingSectionComponent } from './components/blessing-section/blessing-section.component';
 import { VenueSectionComponent } from './components/venue-section/venue-section.component';
+import { RsvpComplimentsSectionComponent } from './components/rsvp-compliments-section/rsvp-compliments-section.component';
 import { FooterSectionComponent } from './components/footer-section/footer-section.component';
 
 @Component({
@@ -31,6 +32,7 @@ import { FooterSectionComponent } from './components/footer-section/footer-secti
     RsvpSectionComponent,
     BlessingSectionComponent,
     VenueSectionComponent,
+    RsvpComplimentsSectionComponent,
     FooterSectionComponent,
   ],
   templateUrl: './app.html',

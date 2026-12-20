@@ -16,14 +16,15 @@ import { AudioService } from '../../services/audio.service';
       #audioRef
       src="/audio/mangal-rang.mp3"
       preload="auto"
+      autoplay
       (error)="onAudioError($event)"
     ></audio>
 
-    <div class="fixed bottom-6 left-5 z-9990 sm:bottom-8 sm:left-7">
+    <div class="fixed bottom-6 left-5 z-9990 sm:bottom-8 sm:left-7" data-music-control>
       <button
         type="button"
         (click)="audio.toggle()"
-        [attr.aria-label]="audio.isPlaying() ? 'Pause music' : 'Play music'"
+        [attr.aria-label]="audio.isPlaying() ? 'Play music' : 'Pause music'"
         class="relative flex items-center justify-center transition-transform active:scale-92"
         style="
           width: 42px;

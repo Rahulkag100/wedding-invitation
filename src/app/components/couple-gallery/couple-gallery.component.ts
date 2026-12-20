@@ -9,9 +9,9 @@ import { RevealOnScrollDirective } from '../../directives/reveal-on-scroll.direc
   template: `
     <section
       aria-labelledby="couple-gallery-heading"
-      class="relative px-4 py-14 sm:px-6 sm:py-20"
+      class="relative px-4 py-5 sm:px-6 sm:py-6"
     >
-      <div class="mx-auto flex max-w-5xl flex-col items-center gap-8 sm:gap-10">
+      <div class="mx-auto flex max-w-5xl flex-col items-center gap-6 sm:gap-8">
         <!-- Section Header -->
         <div appRevealOnScroll class="flex flex-col items-center gap-2 text-center">
           <div

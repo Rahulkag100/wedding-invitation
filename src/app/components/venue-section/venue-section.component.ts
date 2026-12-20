@@ -7,7 +7,7 @@ import { RevealOnScrollDirective } from '../../directives/reveal-on-scroll.direc
   standalone: true,
   imports: [RevealOnScrollDirective],
   template: `
-    <section class="relative overflow-hidden px-4 py-16 sm:px-6 sm:py-24">
+    <section class="relative overflow-hidden px-4 py-5 sm:px-6 sm:py-6">
       <div
         class="pointer-events-none absolute inset-0"
         style="

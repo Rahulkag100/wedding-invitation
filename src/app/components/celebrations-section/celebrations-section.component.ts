@@ -8,37 +8,16 @@ import { RevealOnScrollDirective } from '../../directives/reveal-on-scroll.direc
   standalone: true,
   imports: [NgTemplateOutlet, RevealOnScrollDirective],
   template: `
-    <section class="relative px-4 py-14 sm:px-6 sm:py-20">
-      <div appRevealOnScroll class="mx-auto mb-12 max-w-2xl text-center">
-        <p
-          class="mb-2 font-cinzel uppercase"
-          style="
-            font-size: 0.85rem;
-            letter-spacing: 0.28em;
-            padding-left: 0.28em;
-            color: #98600e;
-            font-weight: 700;
-          "
-        >
-          Join Us In Celebration
-        </p>
+    <section class="relative px-4 py-5 sm:px-6 sm:py-6">
+      <div appRevealOnScroll class="mx-auto mb-6 max-w-2xl text-center">
+      
         <h2
           class="font-display text-gold-heading-strong"
           style="font-size: clamp(2.1rem, 8vw, 3.2rem); font-weight: 700"
         >
-          The Celebrations
+          The Wedding Celebrations
         </h2>
-        <p
-          lang="hi"
-          class="mt-2 font-semibold"
-          style="
-            font-family: var(--font-devanagari, var(--font-display, serif));
-            font-size: clamp(1rem, 2.8vw, 1.2rem);
-            color: #7a2e1d;
-          "
-        >
-          शुभ विवाह समारोह — कार्यक्रम सूची
-        </p>
+      
         <p
           lang="hi"
           class="mt-1.5 text-balance"
@@ -52,50 +31,54 @@ import { RevealOnScrollDirective } from '../../directives/reveal-on-scroll.direc
         </p>
       </div>
 
-      <div class="mx-auto flex max-w-5xl flex-col gap-14">
+      <div class="mx-auto flex max-w-5xl flex-col gap-6">
         @for (group of groups; track group.id) {
-          <div class="flex flex-col items-center gap-8">
+          <div class="flex flex-col items-center gap-6">
             <!-- Location Group Banner -->
-            <div appRevealOnScroll class="flex flex-col items-center text-center">
-              <div
-                class="inline-flex items-center gap-3 rounded-full border border-[#d5a64a] px-6 py-2 shadow-[0_6px_20px_rgba(107,24,48,0.16)]"
-                style="background: linear-gradient(135deg, #6b1a1d 0%, #8d1f2d 55%, #6b1a1d 100%)"
-              >
-                <span class="text-xs text-[#f5cc3a]" aria-hidden="true">✦</span>
-                <h3
-                  lang="hi"
-                  class="font-bold tracking-wide text-[#fff6e6]"
-                  style="
-                    font-family: var(--font-devanagari, var(--font-display, serif));
-                    font-size: clamp(1.05rem, 3.2vw, 1.35rem);
-                  "
+            @if (group.englishHeading || group.subHeading) {
+              <div appRevealOnScroll class="flex flex-col items-center text-center">
+                <!-- <div
+                  class="inline-flex items-center gap-3 rounded-full border border-[#d5a64a] px-6 py-2 shadow-[0_6px_20px_rgba(107,24,48,0.16)]"
+                  style="background: linear-gradient(135deg, #6b1a1d 0%, #8d1f2d 55%, #6b1a1d 100%)"
                 >
-                  {{ group.hindiHeading }}
-                </h3>
-                <span class="text-xs text-[#f5cc3a]" aria-hidden="true">✦</span>
+                  <span class="text-xs text-[#f5cc3a]" aria-hidden="true">✦</span>
+                  <h3
+                    lang="hi"
+                    class="font-bold tracking-wide text-[#fff6e6]"
+                    style="
+                      font-family: var(--font-devanagari, var(--font-display, serif));
+                      font-size: clamp(1.05rem, 3.2vw, 1.35rem);
+                    "
+                  >
+                    {{ group.hindiHeading }}
+                  </h3> 
+                  <span class="text-xs text-[#f5cc3a]" aria-hidden="true">✦</span>
+                </div> -->
+
+                @if (group.englishHeading) {
+                  <p
+                    class="mt-3 font-cinzel uppercase"
+                    style="font-size: 0.8rem; letter-spacing: 0.24em; color: #98600e; font-weight: 700"
+                  >
+                    {{ group.englishHeading }}
+                  </p>
+                }
+
+                @if (group.subHeading) {
+                  <p
+                    lang="hi"
+                    class="mt-1 font-medium"
+                    style="
+                      font-family: var(--font-devanagari, var(--font-display, serif));
+                      font-size: 0.95rem;
+                      color: #65151d;
+                    "
+                  >
+                    {{ group.subHeading }}
+                  </p>
+                }
               </div>
-
-              <p
-                class="mt-3 font-cinzel uppercase"
-                style="font-size: 0.8rem; letter-spacing: 0.24em; color: #98600e; font-weight: 700"
-              >
-                {{ group.englishHeading }}
-              </p>
-
-              @if (group.subHeading) {
-                <p
-                  lang="hi"
-                  class="mt-1 font-medium"
-                  style="
-                    font-family: var(--font-devanagari, var(--font-display, serif));
-                    font-size: 0.95rem;
-                    color: #65151d;
-                  "
-                >
-                  {{ group.subHeading }}
-                </p>
-              }
-            </div>
+            }
 
             <!-- Cards Grid -->
             <div class="grid w-full grid-cols-1 items-stretch gap-6 md:grid-cols-2">
@@ -204,7 +187,9 @@ import { RevealOnScrollDirective } from '../../directives/reveal-on-scroll.direc
                           <footer
                             class="flex w-full flex-col items-center gap-1 border-t border-[#E8D9B8] pt-4"
                           >
-                            <div class="inline-flex items-center gap-1.5 text-[#6E1B1E]">
+                            <div
+                              class="text-center font-body text-[15px] font-semibold leading-[22px] text-[#6E1B1E] text-balance"
+                            >
                               <svg
                                 viewBox="0 0 24 24"
                                 fill="none"
@@ -212,20 +197,17 @@ import { RevealOnScrollDirective } from '../../directives/reveal-on-scroll.direc
                                 stroke-width="1.8"
                                 stroke-linecap="round"
                                 stroke-linejoin="round"
-                                class="h-4 w-4 shrink-0 text-[#7D5B16]"
+                                class="-mt-0.5 mr-1 inline-block h-4 w-4 shrink-0 align-middle text-[#7D5B16]"
                                 aria-hidden="true"
                               >
                                 <path d="M20 10c0 6-8 12-8 12s-8-6-8-12a8 8 0 0 1 16 0Z" />
                                 <circle cx="12" cy="10" r="3" />
-                              </svg>
-                              <span class="font-body text-[15px] font-semibold leading-[22px] text-[#6E1B1E]">
-                                {{ event.venue }}
-                              </span>
+                              </svg>{{ event.venue }}
                             </div>
                             @if (event.hindiVenue) {
                               <span
                                 lang="hi"
-                                class="text-[14px] leading-[22px] text-[#645044]"
+                                class="text-center text-[14px] leading-[22px] text-[#645044] text-balance"
                                 style="font-family: var(--font-devanagari, var(--font-body, sans-serif))"
                               >
                                 {{ event.hindiVenue }}
@@ -337,7 +319,9 @@ import { RevealOnScrollDirective } from '../../directives/reveal-on-scroll.direc
                         <footer
                           class="-mx-4 -mb-4 flex flex-col items-center gap-1 rounded-b-[7px] border-t border-[#E8D9B8] bg-[#F7EEDB] px-4 py-4"
                         >
-                          <div class="inline-flex items-center gap-1.5 text-[#6E1B1E]">
+                          <div
+                            class="text-center font-body text-[15px] font-semibold leading-[22px] text-[#6E1B1E] text-balance"
+                          >
                             <svg
                               viewBox="0 0 24 24"
                               fill="none"
@@ -345,20 +329,17 @@ import { RevealOnScrollDirective } from '../../directives/reveal-on-scroll.direc
                               stroke-width="1.8"
                               stroke-linecap="round"
                               stroke-linejoin="round"
-                              class="h-4 w-4 shrink-0 text-[#7D5B16]"
+                              class="-mt-0.5 mr-1 inline-block h-4 w-4 shrink-0 align-middle text-[#7D5B16]"
                               aria-hidden="true"
                             >
                               <path d="M20 10c0 6-8 12-8 12s-8-6-8-12a8 8 0 0 1 16 0Z" />
                               <circle cx="12" cy="10" r="3" />
-                            </svg>
-                            <span class="font-body text-[15px] font-semibold leading-[22px] text-[#6E1B1E]">
-                              {{ event.venue }}
-                            </span>
+                            </svg>{{ event.venue }}
                           </div>
                           @if (event.hindiVenue) {
                             <span
                               lang="hi"
-                              class="text-[14px] leading-[22px] text-[#645044]"
+                              class="text-center text-[14px] leading-[22px] text-[#645044] text-balance"
                               style="font-family: var(--font-devanagari, var(--font-body, sans-serif))"
                             >
                               {{ event.hindiVenue }}
@@ -458,7 +439,9 @@ import { RevealOnScrollDirective } from '../../directives/reveal-on-scroll.direc
                         <footer
                           class="-mx-6 -mb-6 flex flex-col items-center gap-1 rounded-b-[7px] border-t border-[#E8D9B8] bg-[#F7EEDB] px-6 py-4"
                         >
-                          <div class="inline-flex items-center gap-1.5 text-[#6E1B1E]">
+                          <div
+                            class="text-center font-body text-[15px] font-semibold leading-[22px] text-[#6E1B1E] text-balance"
+                          >
                             <svg
                               viewBox="0 0 24 24"
                               fill="none"
@@ -466,20 +449,17 @@ import { RevealOnScrollDirective } from '../../directives/reveal-on-scroll.direc
                               stroke-width="1.8"
                               stroke-linecap="round"
                               stroke-linejoin="round"
-                              class="h-4 w-4 shrink-0 text-[#7D5B16]"
+                              class="-mt-0.5 mr-1 inline-block h-4 w-4 shrink-0 align-middle text-[#7D5B16]"
                               aria-hidden="true"
                             >
                               <path d="M20 10c0 6-8 12-8 12s-8-6-8-12a8 8 0 0 1 16 0Z" />
                               <circle cx="12" cy="10" r="3" />
-                            </svg>
-                            <span class="font-body text-[15px] font-semibold leading-[22px] text-[#6E1B1E]">
-                              {{ event.venue }}
-                            </span>
+                            </svg>{{ event.venue }}
                           </div>
                           @if (event.hindiVenue) {
                             <span
                               lang="hi"
-                              class="text-[14px] leading-[22px] text-[#645044]"
+                              class="text-center text-[14px] leading-[22px] text-[#645044] text-balance"
                               style="font-family: var(--font-devanagari, var(--font-body, sans-serif))"
                             >
                               {{ event.hindiVenue }}
@@ -514,14 +494,33 @@ import { RevealOnScrollDirective } from '../../directives/reveal-on-scroll.direc
     <ng-template #eventIconTpl let-kind>
       @switch (kind) {
         @case ('ganesh') {
-          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" class="h-5 w-5" aria-hidden="true">
-            <path d="M12 2v3" />
-            <path d="M8 7h8" />
-            <path d="M6 11h12" />
-            <path d="M4 20h16" />
-            <path d="M7 11v9" />
-            <path d="M17 11v9" />
-            <path d="M10 20v-4a2 2 0 0 1 4 0v4" />
+          <svg class="w-7 h-7" viewBox="0 0 48 54" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <!-- Crown (Mukut) -->
+            <path d="M18 11c3.5-2.5 8.5-2.5 12 0"></path>
+            <path d="M20 8c2.5-1.8 5.5-1.8 8 0"></path>
+            <path d="M21.5 5.2c1.5-1 3.5-1 5 0"></path>
+            <path d="M24 9c.9 1.2.9 2.2 0 3-.9-.8-.9-1.8 0-3z" fill="currentColor" stroke="none"></path>
+            <!-- Forehead, Tilak & Eyes -->
+            <path d="M17.5 17c1.8-2.5 4.2-3 6.5-1.8 2.3-1.2 4.7-.7 6.5 1.8"></path>
+            <path d="M22.5 14.8c1 .9 2 .9 3 0"></path>
+            <path d="M19 19.5c1.2-.6 2.3-.5 3.2.2"></path>
+            <path d="M29 19.5c-1.2-.6-2.3-.5-3.2.2"></path>
+            <circle cx="24" cy="21.5" r="0.8" fill="currentColor" stroke="none"></circle>
+            <!-- Ears -->
+            <path d="M17.5 15.5C13 12 9 15 10 19.5c-1.5 1.2-1.5 2.5 0 3.5-1 3 1.5 6 5.5 5.5"></path>
+            <path d="M30.5 15.5C35 12 39 15 38 19.5c1.5 1.2 1.5 2.5 0 3.5 1 3-1.5 6-5.5 5.5"></path>
+            <!-- Trunk -->
+            <path d="M22.2 23.5c-.2 5 1 9 4.5 10.5 3 1.2 6.5-.2 6.8-3 .2-2-1.5-3.5-3.2-3-1.4.4-1.8 1.8-.8 2.8"></path>
+            <path d="M19.5 22c-.4 5.5.8 10 4.5 12.5"></path>
+            <!-- Blessing Hand & Diya Flame -->
+            <path d="M11 29c-1.5 2.5-1 5 1 5.5 1.5.4 2.5-1 2.2-2.5"></path>
+            <path d="M34.5 29c1.5 1.5 3.5 1.5 5 0"></path>
+            <path d="M37 22.5c1.2 2 1.2 3.8 0 4.8-1.2-1-1.2-2.8 0-4.8z" fill="currentColor" stroke="none"></path>
+            <!-- Seated Base & Garland -->
+            <path d="M15 35.5c-5.5-1-8.5 3-6.5 8 1.8 4.5 7 6.5 12 7"></path>
+            <path d="M33 35.5c5.5-1 8.5 3 6.5 8-2 5-9.5 7.5-15.5 9.5"></path>
+            <path d="M16.5 38.5c4.5 2.5 10.5 2.5 15 0"></path>
+            <circle cx="24" cy="41.5" r="1.4"></circle>
           </svg>
         }
         @case ('sakdi') {

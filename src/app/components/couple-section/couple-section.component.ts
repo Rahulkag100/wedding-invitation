@@ -9,7 +9,7 @@ import { RevealOnScrollDirective } from '../../directives/reveal-on-scroll.direc
   template: `
     <section
       aria-labelledby="couple-intro-heading"
-      class="relative mx-auto w-full max-w-5xl px-6 py-10 md:px-8 md:py-14"
+      class="relative mx-auto w-full max-w-5xl px-6 py-5 md:px-8 md:py-6"
     >
       <h2 id="couple-intro-heading" class="sr-only">
         {{ groom.name }} and {{ bride.name }}
