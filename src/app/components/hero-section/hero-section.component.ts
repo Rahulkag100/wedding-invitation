@@ -448,7 +448,9 @@ export class HeroSectionComponent implements OnInit, OnDestroy {
   startIntro(fromAuto = false): void {
     if (this.phase() !== 'idle') return;
     this.clearAutoOpenTimer();
-    if (!fromAuto) {
+    if (fromAuto) {
+      this.audio.attemptAutoplay();
+    } else {
       this.audio.play();
     }
     const video = this.videoRef.nativeElement;
@@ -486,6 +488,7 @@ export class HeroSectionComponent implements OnInit, OnDestroy {
     if (this.phase() === 'ended') return;
     this.clearAutoOpenTimer();
     this.phase.set('ended');
+    this.audio.attemptAutoplay();
     this.introEnded.emit();
     this.setupAutoScroll();
   }

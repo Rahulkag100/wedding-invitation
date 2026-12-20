@@ -11,7 +11,14 @@ export class AudioService {
   readonly isPlaying = signal(false);
   readonly autoplayBlocked = signal(false);
 
-  private readonly unlockEvents = ['pointerdown', 'click', 'touchend', 'keydown'] as const;
+  private readonly unlockEvents = [
+    'pointerdown',
+    'mousedown',
+    'touchstart',
+    'click',
+    'touchend',
+    'keydown',
+  ] as const;
 
   register(el: HTMLAudioElement): () => void {
     this.clearUnlockListeners();
@@ -22,6 +29,7 @@ export class AudioService {
     el.volume = 0.45;
     el.loop = true;
     el.muted = false;
+    el.autoplay = true;
 
     const onPlay = () => {
       this.isPlaying.set(true);
@@ -30,9 +38,17 @@ export class AudioService {
       this.clearCanPlayListener();
     };
     const onPause = () => this.isPlaying.set(false);
+    const onVisibilityChange = () => {
+      if (document.visibilityState === 'visible') {
+        this.attemptAutoplay();
+      }
+    };
 
     el.addEventListener('play', onPlay);
     el.addEventListener('pause', onPause);
+    if (typeof document !== 'undefined') {
+      document.addEventListener('visibilitychange', onVisibilityChange);
+    }
 
     if (!el.paused) {
       this.isPlaying.set(true);
@@ -45,11 +61,18 @@ export class AudioService {
       this.clearCanPlayListener();
       el.removeEventListener('play', onPlay);
       el.removeEventListener('pause', onPause);
+      if (typeof document !== 'undefined') {
+        document.removeEventListener('visibilitychange', onVisibilityChange);
+      }
       el.pause();
       if (this.audioEl === el) {
         this.audioEl = null;
       }
     };
+  }
+
+  attemptAutoplay(): void {
+    this.tryAutoplay();
   }
 
   play(): void {
