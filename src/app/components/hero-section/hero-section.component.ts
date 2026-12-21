@@ -344,79 +344,77 @@ type IntroPhase = 'idle' | 'playing' | 'ended';
           </div>
         </div>
 
-        <!-- Scroll Down Prompt -->
-        @if (!hasScrolled()) {
+        <!-- Scroll Down Prompt (always visible on the hero reveal screen) -->
+        <div
+          class="pointer-events-none absolute inset-x-0 bottom-0 z-10 h-64 bg-linear-to-t from-black/75 via-black/35 to-transparent"
+        ></div>
+        <button
+          type="button"
+          (click)="scrollToInvite($event)"
+          aria-label="Scroll down"
+          class="absolute bottom-[7%] left-1/2 z-30 -translate-x-1/2"
+          style="animation: fadeInUp 0.9s ease-out 1.6s both"
+        >
           <div
-            class="pointer-events-none absolute inset-x-0 bottom-0 z-10 h-64 bg-linear-to-t from-black/75 via-black/35 to-transparent"
-          ></div>
-          <button
-            type="button"
-            (click)="scrollToInvite($event)"
-            aria-label="Scroll down"
-            class="absolute bottom-[7%] left-1/2 z-30 -translate-x-1/2"
-            style="animation: fadeInUp 0.9s ease-out 1.6s both"
+            class="flex flex-col items-center gap-3"
+            style="animation: floatBob 1.6s ease-in-out infinite"
           >
             <div
-              class="flex flex-col items-center gap-3"
-              style="animation: floatBob 1.6s ease-in-out infinite"
+              class="relative h-14 w-9 rounded-full border-2 border-[#E8C872]"
+              style="
+                background: rgba(0, 0, 0, 0.5);
+                backdrop-filter: blur(4px);
+                box-shadow: 0 0 18px 4px rgba(232, 200, 114, 0.5);
+              "
             >
-              <div
-                class="relative h-14 w-9 rounded-full border-2 border-[#E8C872]"
+              <span
+                class="absolute left-1/2 top-2.5 h-2.5 w-2.5 rounded-full bg-[#E8C872]"
+                style="animation: scrollDot 1.8s ease-in-out infinite"
+              ></span>
+            </div>
+            <span
+              class="font-serif text-[14px] font-bold uppercase tracking-[0.3em] text-[#E8C872]"
+              style="text-shadow: 0 0 10px rgba(0, 0, 0, 0.9), 0 2px 8px rgba(0, 0, 0, 0.9)"
+            >
+              Scroll Down
+            </span>
+            <div class="flex flex-col items-center">
+              <svg
+                width="28"
+                height="16"
+                viewBox="0 0 22 12"
+                fill="none"
+                stroke="#E8C872"
+                stroke-width="3"
+                stroke-linecap="round"
+                stroke-linejoin="round"
                 style="
-                  background: rgba(0, 0, 0, 0.5);
-                  backdrop-filter: blur(4px);
-                  box-shadow: 0 0 18px 4px rgba(232, 200, 114, 0.5);
+                  filter: drop-shadow(0 2px 6px rgba(0, 0, 0, 0.9));
+                  animation: chevronPulse 1.6s ease-in-out infinite;
                 "
               >
-                <span
-                  class="absolute left-1/2 top-2.5 h-2.5 w-2.5 rounded-full bg-[#E8C872]"
-                  style="animation: scrollDot 1.8s ease-in-out infinite"
-                ></span>
-              </div>
-              <span
-                class="font-serif text-[14px] font-bold uppercase tracking-[0.3em] text-[#E8C872]"
-                style="text-shadow: 0 0 10px rgba(0, 0, 0, 0.9), 0 2px 8px rgba(0, 0, 0, 0.9)"
+                <polyline points="2 2 11 10 20 2" />
+              </svg>
+              <svg
+                width="28"
+                height="16"
+                viewBox="0 0 22 12"
+                fill="none"
+                stroke="#E8C872"
+                stroke-width="3"
+                stroke-linecap="round"
+                stroke-linejoin="round"
+                class="-mt-2"
+                style="
+                  filter: drop-shadow(0 2px 6px rgba(0, 0, 0, 0.9));
+                  animation: chevronPulse 1.6s ease-in-out 0.25s infinite;
+                "
               >
-                Scroll Down
-              </span>
-              <div class="flex flex-col items-center">
-                <svg
-                  width="28"
-                  height="16"
-                  viewBox="0 0 22 12"
-                  fill="none"
-                  stroke="#E8C872"
-                  stroke-width="3"
-                  stroke-linecap="round"
-                  stroke-linejoin="round"
-                  style="
-                    filter: drop-shadow(0 2px 6px rgba(0, 0, 0, 0.9));
-                    animation: chevronPulse 1.6s ease-in-out infinite;
-                  "
-                >
-                  <polyline points="2 2 11 10 20 2" />
-                </svg>
-                <svg
-                  width="28"
-                  height="16"
-                  viewBox="0 0 22 12"
-                  fill="none"
-                  stroke="#E8C872"
-                  stroke-width="3"
-                  stroke-linecap="round"
-                  stroke-linejoin="round"
-                  class="-mt-2"
-                  style="
-                    filter: drop-shadow(0 2px 6px rgba(0, 0, 0, 0.9));
-                    animation: chevronPulse 1.6s ease-in-out 0.25s infinite;
-                  "
-                >
-                  <polyline points="2 2 11 10 20 2" />
-                </svg>
-              </div>
+                <polyline points="2 2 11 10 20 2" />
+              </svg>
             </div>
-          </button>
-        }
+          </div>
+        </button>
       }
     </section>
   `,
@@ -425,7 +423,6 @@ export class HeroSectionComponent implements OnInit, OnDestroy {
   private readonly audio = inject(AudioService);
   readonly config = WEDDING_CONFIG;
   readonly phase = signal<IntroPhase>('idle');
-  readonly hasScrolled = signal(false);
 
   @Output() introEnded = new EventEmitter<void>();
   @ViewChild('videoRef', { static: true }) videoRef!: ElementRef<HTMLVideoElement>;
@@ -471,7 +468,6 @@ export class HeroSectionComponent implements OnInit, OnDestroy {
       video.pause();
       video.currentTime = 0;
     }
-    this.hasScrolled.set(false);
     this.phase.set('idle');
     this.audio.pause();
     this.scheduleAutoOpen();
@@ -479,18 +475,26 @@ export class HeroSectionComponent implements OnInit, OnDestroy {
 
   skipIntro(event: Event): void {
     event.stopPropagation();
+    this.audio.play();
     const video = this.videoRef.nativeElement;
     video.pause();
-    this.finishIntro();
+    this.finishIntro(true);
   }
 
-  finishIntro(): void {
+  finishIntro(immediateScroll = false): void {
     if (this.phase() === 'ended') return;
     this.clearAutoOpenTimer();
     this.phase.set('ended');
-    this.audio.attemptAutoplay();
+    if (!immediateScroll) {
+      this.audio.attemptAutoplay();
+    }
     this.introEnded.emit();
-    this.setupAutoScroll();
+
+    if (immediateScroll) {
+      this.scrollToInviteWhenReady('instant');
+    } else {
+      this.setupAutoScroll();
+    }
   }
 
   private scheduleAutoOpen(): void {
@@ -510,11 +514,25 @@ export class HeroSectionComponent implements OnInit, OnDestroy {
 
   scrollToInvite(event: Event): void {
     event.stopPropagation();
+    this.audio.play();
+    this.scrollToInviteWhenReady('smooth');
+  }
+
+  private scrollToInviteWhenReady(behavior: ScrollBehavior, attemptsLeft = 20): void {
+    if (typeof window === 'undefined' || typeof document === 'undefined') return;
     const target = document.getElementById('invite');
-    if (target) {
-      target.scrollIntoView({ behavior: 'smooth' });
+    const htmlOverflow = window.getComputedStyle(document.documentElement).overflowY;
+
+    if (target && htmlOverflow !== 'hidden') {
+      const top = Math.max(0, target.getBoundingClientRect().top + window.scrollY);
+      window.scrollTo({ top, behavior });
+      return;
+    }
+
+    if (attemptsLeft > 0) {
+      requestAnimationFrame(() => this.scrollToInviteWhenReady(behavior, attemptsLeft - 1));
     } else {
-      window.scrollTo({ top: window.innerHeight, behavior: 'smooth' });
+      window.scrollTo({ top: window.innerHeight, behavior });
     }
   }
 
@@ -530,9 +548,7 @@ export class HeroSectionComponent implements OnInit, OnDestroy {
     };
 
     const onScroll = () => {
-      const scrolled = window.scrollY > 30;
-      this.hasScrolled.set(scrolled);
-      if (scrolled) cancelTimer();
+      if (window.scrollY > 30) cancelTimer();
     };
 
     window.addEventListener('scroll', onScroll, { passive: true });
@@ -552,13 +568,11 @@ export class HeroSectionComponent implements OnInit, OnDestroy {
       window.removeEventListener('keydown', cancelTimer);
     };
 
-    if (!prefersReduced) {
-      this.autoScrollTimer = setTimeout(() => {
-        if (window.scrollY <= 10) {
-          window.scrollTo({ top: 0.22 * window.innerHeight, behavior: 'smooth' });
-        }
-      }, 2500);
-    }
+    this.autoScrollTimer = setTimeout(() => {
+      if (window.scrollY <= 10) {
+        this.scrollToInviteWhenReady(prefersReduced ? 'instant' : 'smooth');
+      }
+    }, 3000);
   }
 
   ngOnDestroy(): void {
